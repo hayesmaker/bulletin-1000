@@ -321,6 +321,10 @@ export const splashSchema = z.enum(['none', '1985', '1989'])
 // The video's shape: the originals' 4:3, widescreen or vertical.
 export const aspectRatioSchema = z.enum(['4:3', '16:9', '9:16'])
 
+// The exported video's size: the format's full stage, or smaller (720p for
+// 16:9 and 9:16, 800×600 for 4:3). See `outputSize()` in theme.ts.
+export const resolutionSchema = z.enum(['full', 'small'])
+
 // What fills the stage around the game screen: black, like the originals,
 // or a blurred copy of the game.
 export const backdropSchema = z.enum(['black', 'blur'])
@@ -364,6 +368,7 @@ const badgeSchema = z.object({
 export const projectDocSchema = z.object({
   version: z.literal(PROJECT_DOC_VERSION),
   aspectRatio: aspectRatioSchema.default('4:3'),
+  resolution: resolutionSchema.default('full'),
   backdrop: backdropSchema.default('black'),
   effects: effectsSchema.default(NO_EFFECTS),
   title: z.string().max(100),
@@ -404,6 +409,7 @@ export type Ending = z.infer<typeof endingSchema>
 export type Music = z.infer<typeof musicSchema>
 export type Splash = z.infer<typeof splashSchema>
 export type AspectRatio = z.infer<typeof aspectRatioSchema>
+export type Resolution = z.infer<typeof resolutionSchema>
 export type Backdrop = z.infer<typeof backdropSchema>
 export type Effects = z.infer<typeof effectsSchema>
 export type Effect = keyof Effects
@@ -422,6 +428,7 @@ export function createProjectDoc(title = 'Untitled game'): ProjectDoc {
   return {
     version: PROJECT_DOC_VERSION,
     aspectRatio: '4:3',
+    resolution: 'full',
     backdrop: 'black',
     effects: NO_EFFECTS,
     title,

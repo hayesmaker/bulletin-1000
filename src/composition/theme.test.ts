@@ -43,4 +43,12 @@ describe.each(Object.entries(formats))('%s format', (_, format) => {
     expect(width % 2).toBe(0)
     expect(height % 2).toBe(0)
   })
+
+  it('has a small export size of the same shape, with even dimensions', () => {
+    const { small } = format
+    expect(small.width * height).toBe(small.height * width)
+    expect(small.width).toBeLessThan(width)
+    expect(small.width % 2).toBe(0)
+    expect(small.height % 2).toBe(0)
+  })
 })

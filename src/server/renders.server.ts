@@ -4,7 +4,7 @@ import { and, desc, eq, inArray } from 'drizzle-orm'
 import { toCompositionAssets } from '#/composition/assets'
 import { buildSchedule } from '#/composition/schedule'
 import { hasEffects } from '#/composition/effects'
-import { formats, fps } from '#/composition/theme'
+import { formats, fps, outputSize } from '#/composition/theme'
 import { projectDocSchema } from '#/lib/project'
 import type { ProjectDoc } from '#/lib/project'
 import { listAssets } from '#/server/assets.server'
@@ -137,6 +137,7 @@ export async function runRender(db: Db, id: string, baseUrl: string) {
       url: `${baseUrl}/render/${render.projectId}?render=${id}`,
       frameCount,
       size: formats[render.doc.aspectRatio],
+      outputSize: outputSize(render.doc.aspectRatio, render.doc.resolution),
       format,
       out: ffmpeg.stdin,
       cancelled: gone,

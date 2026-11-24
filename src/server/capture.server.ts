@@ -73,6 +73,9 @@ interface CaptureOptions {
   frameCount: number
   // The stage size in pixels.
   size: Size
+  // The frame size, if smaller than the stage (same shape): each screenshot
+  // is scaled down to it.
+  outputSize?: Size
   format?: FrameFormat
   out: Writable
   // Called for each frame once it has been written, in order.
@@ -103,10 +106,11 @@ async function openRenderPage(
   url: string,
   frameCount: number,
   size: Size,
+  outputSize: Size,
   format: FrameFormat,
 ) {
   const { width, height } = size
-  const clip = { x: 0, y: 0, width, height, scale: 1 }
+  const clip = { x: 0, y: 0, width, height, scale: outputSize.width / width }
   const page = await browser.newPage({
     viewport: { width, height },
     deviceScaleFactor: 1,
@@ -217,6 +221,7 @@ export async function captureFrames({
   url,
   frameCount,
   size,
+  outputSize = size,
   format = 'png',
   out,
   onFrame,
@@ -225,7 +230,7 @@ export async function captureFrames({
 }: CaptureOptions) {
   const count = Math.max(1, Math.min(pages, frameCount))
   const { browsers, renderers } = await openRenderers(count, (browser) =>
-    openRenderPage(browser, url, frameCount, size, format),
+    openRenderPage(browser, url, frameCount, size, outputSize, format),
   )
   try {
     const turns = frameTurns()
