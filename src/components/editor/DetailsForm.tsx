@@ -1,14 +1,15 @@
 import { Button, ColorPicker, Form, Input, Segmented, Select } from 'antd'
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons'
 import { badgeStatuses, stores } from '#/composition/stores'
-import { formats } from '#/composition/theme'
-import { aspectRatioSchema, storeSchema } from '#/lib/project'
+import { formats, outputSize } from '#/composition/theme'
+import { aspectRatioSchema, resolutionSchema, storeSchema } from '#/lib/project'
 import type {
   AspectRatio,
   Backdrop,
   BadgeStatus,
   PricePlatform,
   ProjectDoc,
+  Resolution,
 } from '#/lib/project'
 import type { AssetRow } from '#/server/db/schema'
 import { AssetSelect } from './AssetSelect'
@@ -41,10 +42,7 @@ export function DetailsForm({ doc, assets, update }: Props) {
 
   return (
     <Form layout="vertical">
-      <Form.Item
-        label="Format"
-        extra={`${formatHelp[doc.aspectRatio]} ${formats[doc.aspectRatio].width}×${formats[doc.aspectRatio].height}.`}
-      >
+      <Form.Item label="Format" extra={formatHelp[doc.aspectRatio]}>
         <Segmented<AspectRatio>
           block
           value={doc.aspectRatio}
@@ -53,6 +51,24 @@ export function DetailsForm({ doc, assets, update }: Props) {
             label: formats[value].label,
           }))}
           onChange={(aspectRatio) => set({ aspectRatio })}
+        />
+      </Form.Item>
+      <Form.Item
+        label="Export size"
+        extra={
+          doc.resolution === 'small'
+            ? 'Smaller and quicker to upload.'
+            : 'Full size.'
+        }
+      >
+        <Segmented<Resolution>
+          block
+          value={doc.resolution}
+          options={resolutionSchema.options.map((value) => {
+            const { width, height } = outputSize(doc.aspectRatio, value)
+            return { value, label: `${width}×${height}` }
+          })}
+          onChange={(resolution) => set({ resolution })}
         />
       </Form.Item>
       <Form.Item

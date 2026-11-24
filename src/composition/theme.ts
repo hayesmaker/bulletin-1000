@@ -1,5 +1,5 @@
 import { NO_EFFECTS } from '#/lib/project'
-import type { AspectRatio, Effects } from '#/lib/project'
+import type { AspectRatio, Effects, Resolution } from '#/lib/project'
 
 // The Bulletin 1000 template theme: every font, colour, brand string, layout
 // measurement and timing the composition uses. Change the look here.
@@ -218,6 +218,9 @@ export interface Format {
   layout: Layout
   // Where the splash's 1440×1080 artwork sits on the stage, and its scale.
   splash: { x: number; y: number; scale: number }
+  // The 'small' export size. The stage is laid out at full size and the
+  // exporter scales each frame down to this.
+  small: { width: number; height: number }
 }
 
 export const formats: Record<AspectRatio, Format> = {
@@ -227,6 +230,7 @@ export const formats: Record<AspectRatio, Format> = {
     height: 1080,
     layout: layout4x3,
     splash: { x: 0, y: 0, scale: 1 },
+    small: { width: 800, height: 600 },
   },
   '16:9': {
     label: '16:9',
@@ -234,6 +238,7 @@ export const formats: Record<AspectRatio, Format> = {
     height: 1080,
     layout: pillarbox(240),
     splash: { x: 240, y: 0, scale: 1 },
+    small: { width: 1280, height: 720 },
   },
   '9:16': {
     label: '9:16 vertical',
@@ -241,7 +246,19 @@ export const formats: Record<AspectRatio, Format> = {
     height: 1920,
     layout: layout9x16,
     splash: { x: 0, y: 555, scale: 0.75 },
+    small: { width: 720, height: 1280 },
   },
+}
+
+// The exported video's size for a format and resolution.
+export function outputSize(
+  aspectRatio: AspectRatio,
+  resolution: Resolution,
+): { width: number; height: number } {
+  const format = formats[aspectRatio]
+  return resolution === 'small'
+    ? format.small
+    : { width: format.width, height: format.height }
 }
 
 // Filter effects (see effects.ts). Each is scaled by its amount in the

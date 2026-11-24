@@ -381,6 +381,7 @@ function Editor() {
         <ExportPanel
           projectId={project.id}
           aspectRatio={doc.aspectRatio}
+          resolution={doc.resolution}
           saved={status === 'saved'}
           voiceLinesToGenerate={scenesNeedingVoice(doc).length}
           generatingVoice={narration.generating.size > 0}

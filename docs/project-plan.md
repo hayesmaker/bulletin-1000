@@ -50,6 +50,7 @@ Updated 2026-11-02.
   - Gameplay clip audio is muted by default, with an optional per-scene "keep clip audio" switch mixed over the music. The music ducks under kept clip audio (see step 5).
   - The 1989 splash plays its jingle; the 1985 splash is silent, as in the original footage. Either can use an uploaded sound instead, or none.
 - **Output: 25 fps** (PAL-era frame rate), H.264/AAC MP4: 1440×1080 for 4:3, 1920×1080 for 16:9, 1080×1920 for 9:16.
+  - **Export size (2026-11-24):** each project picks full size (default) or small: 800×600 for 4:3, 1280×720 for 16:9, 720×1280 for 9:16 (`resolution` in the doc, Export size in the Details tab; sizes in `theme.ts`). The stage is still laid out at full size; the exporter scales each screenshot down (the CDP clip's `scale`).
 - **Fonts:** a free Helvetica-style sans for captions and packshot text, plus custom-designed chunky logo type for the 1985 splash. Font choices are defined once in the template theme config so they're easy to change.
 - **Splash intros are recreated in code**, not taken from the original footage, and follow the originals' timing and motion closely (decided 2026-11-01). The 1985 neon panel is SVG with a CSS 3D flip on the GSAP timeline. The 1989 ident is static in the original, so it's SVG too; three.js isn't needed (changed 2026-11-01). The 1989 jingle is an original synth ident in the same style, synthesised in code. Splash is an optional, selectable intro, and users can upload their own logo (replacing the lettering) and sound.
 - **Brand/rights:** UK IPO, TMview, and WIPO Global Brand Database searches on 2026-11-01 found no "Bulletin 1000" trade marks, and Companies House has no matching company. The splash logo artwork will be a **modified reinterpretation** of the originals, not a copy. Brand text and logo assets live in one place in the code so they can be swapped if needed.
@@ -175,6 +176,7 @@ Goal: upload assets, fill in game details, arrange scenes, and get one Bulletin 
   - [x] preview player fits tall formats to the window height; export captures at the format's size; the Export drawer shows each render's format
   - [x] "Around the game screen" setting (Details tab): black, like the originals, or a blurred copy of the game filling the frame (`backdrop` in the doc; look tuned in `theme.ts`). Works in every format. Cropping the game to fill was dropped, since it would cut off HUDs.
   - [x] Per-format overlay caption area (`overlayCaption.area` in the layout): over the game screen in 4:3 and 16:9, in the space above it in 9:16
+  - [x] Export size toggle per format (2026-11-24): full size or small (800×600, 720p, 720×1280); the Export drawer shows each render's size
 - [x] Filter effects (VHS tape and CRT screen), built from CSS and SVG filters in the composition (not WebGL), so preview and export share one implementation
   - [x] `effects` in the project doc: an amount from 0 to 1 for each of softness, colour bleed, grain, tracking (wobble and head-switching noise), scanlines, curvature and vignette
   - [x] `src/composition/effects.ts`; strengths at full amount and the presets in `theme.ts`
